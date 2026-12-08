@@ -10,7 +10,7 @@ HTTP 503 without exposing dependency names or internal errors.
 Add this dependency to your application's `Cargo.toml`:
 
 ```toml
-byteminus-laravel-health-check = { git = "https://github.com/byteminus/laravel-health-check", tag = "v0.1.1" }
+byteminus-laravel-health-check = { git = "https://github.com/byteminus/laravel-health-check", tag = "v1.0.0" }
 ```
 
 ## Register

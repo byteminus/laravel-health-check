@@ -1,6 +1,6 @@
 [package]
 name = "byteminus-laravel-health-check"
-version = "0.1.1"
+version = "1.0.0"
 edition = "2024"
 description = "Dependency readiness probes for Laravel Rust applications"
 license = "MIT"
