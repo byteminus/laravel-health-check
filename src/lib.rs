@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 use laravel::container::{Inject, Registrar};
+use laravel::context::Context;
 use laravel::foundation::ServiceProvider;
 use laravel::prelude::{IntoResponse, Response, StatusCode};
 use std::future::Future;
@@ -55,14 +56,20 @@ impl Readiness {
         }
 
         let mut tasks = JoinSet::new();
+        let context = Context::current();
         for probe in self.probes.iter().cloned() {
-            tasks.spawn(async move {
+            let check = async move {
                 !probe.deadline.is_zero()
                     && matches!(
                         timeout(probe.deadline, async { (probe.run)().await }).await,
                         Ok(true)
                     )
-            });
+            };
+            if let Some(context) = context.clone() {
+                tasks.spawn(context.scope(check));
+            } else {
+                tasks.spawn(check);
+            }
         }
 
         while let Some(result) = tasks.join_next().await {
@@ -92,5 +99,7 @@ pub async fn readiness(checks: Inject<Readiness>) -> Response {
         (StatusCode::SERVICE_UNAVAILABLE, "not ready")
     };
 
-    result.into_response().with_header("cache-control", "no-store")
+    result
+        .into_response()
+        .with_header("cache-control", "no-store")
 }

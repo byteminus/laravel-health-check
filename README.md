@@ -10,14 +10,15 @@ HTTP 503 without exposing dependency names or internal errors.
 Add this dependency to your application's `Cargo.toml`:
 
 ```toml
-byteminus-laravel-health-check = { git = "https://github.com/byteminus/laravel-health-check", tag = "v0.1.0" }
+byteminus-laravel-health-check = { git = "https://github.com/byteminus/laravel-health-check", tag = "v0.1.1" }
 ```
 
 ## Register
 
 Add the provider and route to your application's existing configuration. This example uses
 a shared startup flag. In an application with external dependencies, add inexpensive
-asynchronous probes for the dependencies required to accept traffic.
+asynchronous probes for the dependencies required to accept traffic. Probe tasks
+inherit Laravel’s application context, so framework helpers remain available.
 
 ```rust
 use byteminus_laravel_health_check::{Readiness, ReadinessProvider, readiness};

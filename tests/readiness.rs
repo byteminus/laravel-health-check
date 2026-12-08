@@ -42,7 +42,9 @@ fn app_with_checks(checks: Readiness) -> Application {
 }
 
 fn healthy_app() -> Application {
-    app_with_checks(Readiness::new().with_probe(DEADLINE, || async { true }))
+    app_with_checks(Readiness::new().with_probe(DEADLINE, || async {
+        laravel::context::Context::current().is_some()
+    }))
 }
 
 fn unhealthy_app() -> Application {
